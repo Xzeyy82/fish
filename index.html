@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fish It! Simulasi Sederhana</title>
+    <link rel="stylesheet" href="fishit_sim.css">
+</head>
+<body>
+
+    <header class="game-header">
+        <h1>🐟 Fish It! Simulasi</h1>
+        <div id="stats">
+            <span class="stat-item">Koin: <span id="coinCount">100</span></span>
+            <span class="stat-item">Pancing: <span id="rodName">Pancing Dasar</span></span>
+        </div>
+    </header>
+
+    <main class="game-container">
+
+        <section id="fishingArea" class="game-panel fishing-panel">
+            <h2>Area Memancing</h2>
+            <div id="castStatus" class="status-message">Siap memancing!</div>
+            <div id="fishingProgress" class="progress-bar-container">
+                <div class="progress-fill"></div>
+            </div>
+            <button id="castButton" class="action-button primary">LEMPAR PANCING</button>
+            <div id="catchResult" class="result-message"></div>
+        </section>
+
+        <section id="inventoryArea" class="game-panel inventory-panel">
+            <h2>Tangkapanku (Inventory)</h2>
+            <div id="inventoryList" class="inventory-grid">
+                <p id="emptyInventory">Inventory kosong.</p>
+            </div>
+            <button id="sellAllButton" class="action-button secondary">JUAL SEMUA IKAN</button>
+        </section>
+
+        <section id="shopArea" class="game-panel shop-panel">
+            <h2>Toko Perlengkapan</h2>
+            <div id="shopItems" class="shop-list">
+                </div>
+        </section>
+
+    </main>
+
+    <script src="fishit_sim.js"></script>
+</body>
+</html>

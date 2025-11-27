@@ -1,0 +1,187 @@
+/* ROOT VARIABLES (Theme Settings) */
+:root {
+    --bg-color: #f0f8ff; /* Warna air laut muda */
+    --primary-color: #007bff; /* Biru aksi */
+    --secondary-color: #28a745; /* Hijau (Jual/Sukses) */
+    --danger-color: #dc3545; /* Merah (Gagal) */
+    --panel-bg: white;
+    --border-color: #ccc;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* GLOBAL STYLES */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: #333;
+    padding: 20px;
+}
+
+/* HEADER DAN STATS */
+.game-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#stats .stat-item {
+    margin-left: 20px;
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+/* GAME CONTAINER */
+.game-container {
+    display: flex;
+    gap: 20px;
+}
+
+/* PANEL DASAR */
+.game-panel {
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* FISHING PANEL */
+.fishing-panel {
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+}
+
+.status-message {
+    margin: 15px 0;
+    font-style: italic;
+    color: var(--primary-color);
+}
+
+.result-message {
+    margin-top: 20px;
+    font-weight: bold;
+    min-height: 25px; /* Menjaga layout stabil */
+}
+
+/* PROGRESS BAR */
+.progress-bar-container {
+    background-color: #e9ecef;
+    border-radius: 5px;
+    height: 30px;
+    margin: 15px 0;
+    overflow: hidden;
+    border: 1px solid #aaa;
+    display: none; /* Default tersembunyi */
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: #ffc107; /* Warna kuning pancing */
+    transition: width 0.1s linear;
+}
+
+/* ACTION BUTTONS */
+.action-button {
+    padding: 10px 20px;
+    font-size: 1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.action-button.primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.action-button.secondary {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.action-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.action-button:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+/* INVENTORY PANEL */
+.inventory-panel {
+    flex: 2;
+}
+
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+    min-height: 100px;
+    margin-bottom: 15px;
+}
+
+.fish-item-card {
+    background-color: var(--bg-color);
+    padding: 10px 5px;
+    border: 1px solid var(--primary-color);
+    border-radius: 5px;
+    text-align: center;
+    font-size: 0.9em;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* SHOP PANEL */
+.shop-panel {
+    flex: 1;
+    min-width: 250px;
+}
+
+.shop-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed var(--border-color);
+    padding: 10px 0;
+}
+
+.shop-item:last-child {
+    border-bottom: none;
+}
+
+.buy-button {
+    padding: 5px 10px;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.buy-button:disabled {
+    background-color: var(--secondary-color);
+    opacity: 0.5;
+}
+
+/* RESPONSIF Sederhana */
+@media (max-width: 900px) {
+    .game-container {
+        flex-direction: column;
+    }
+}
